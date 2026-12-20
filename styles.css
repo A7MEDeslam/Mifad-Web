@@ -1427,25 +1427,6 @@
         border: 0;
       }
 
-/* Batch delivery action */
-.batch-deliver-button {
-  width: 100%;
-  margin-top: 8px;
-  padding: 7px 9px;
-  border: 1px solid #b9dfca;
-  border-radius: 7px;
-  background: #effaf4;
-  color: #167050;
-  font: inherit;
-  font-size: 9px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.batch-deliver-button:hover {
-  background: #dff5e8;
-  border-color: #83cba5;
-}
 
 /* Responsive refinements */
 html {

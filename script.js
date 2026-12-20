@@ -616,41 +616,6 @@ new MutationObserver(render).observe(zone,{childList:true,subtree:true,character
   window.mifadDemoBatches=batches;window.mifadRefreshBatchView=function(){buildMetrics();render();};buildMetrics();render();setTab(batchesTab);
 })();
 
-/* Finished batch delivery action */
-(function () {
-  function addDeliveryButtons() {
-    document.querySelectorAll('.batch-card').forEach(function (card) {
-      const status = card.querySelector('.batch-state');
-      if (!status || !status.classList.contains('finished') || card.querySelector('.batch-deliver-button')) return;
-
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'batch-deliver-button';
-      button.innerHTML = '<i class="fa-solid fa-truck" aria-hidden="true"></i> Mark as Delivered';
-      button.addEventListener('click', function (event) {
-        event.preventDefault();
-        event.stopPropagation();
-
-        const batchId = card.querySelector('.batch-card-title')?.textContent.trim();
-        const batch = window.mifadDemoBatches?.find(function (item) { return item.id === batchId; });
-        if (!batch) return;
-
-        batch.status = 'Delivered';
-        batch.updated = new Intl.DateTimeFormat('en-GB', {
-          hour: '2-digit',
-          minute: '2-digit'
-        }).format(new Date());
-        window.mifadRefreshBatchView?.();
-      });
-      card.append(button);
-    });
-  }
-
-  const boardObserver = new MutationObserver(addDeliveryButtons);
-  boardObserver.observe(document.body, { childList: true, subtree: true });
-  addDeliveryButtons();
-})();
-
 /* mifad-batch-controls-and-create */
 (function(){
   const workspace=document.querySelector('.batch-workspace');
